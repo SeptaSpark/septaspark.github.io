@@ -9,6 +9,14 @@ await build({ entryPoints: { loop: 'js/loop.js', main: 'js/main.js', qr: 'js/qr.
 const V = crypto.createHash('sha1').update(fs.readdirSync(A).filter((f) => /\.(js|css)$/.test(f)).sort().map((f) => fs.readFileSync(path.join(A, f))).join('')).digest('hex').slice(0, 8);
 const org = { '@type': 'Organization', '@id': U + '/#org', name: 'SeptaSpark Technologies', alternateName: ['SeptaSpark', 'Septa Spark', 'Septa Spark Technologies'], url: U + '/', logo: { '@type': 'ImageObject', url: U + '/assets/logo-512.png', width: 512, height: 512 }, image: U + '/assets/logo-512.png', slogan: 'Calm software for a smarter world', knowsAbout: ['QR menu for restaurants', 'Web application development', 'Android app development', 'WhatsApp ordering', 'Event estimates'], email: 'contact@septaspark.in', address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' }, sameAs: ['https://github.com/SeptaSpark', 'https://www.instagram.com/septaspark/', 'https://www.linkedin.com/in/septaspark-undefined-a63b31459/'] };
 const strip = (s) => s.replace(/<[^>]+>/g, '');
+const OG = (p) => p.og || (fs.existsSync(`static/og-${(p.path === '/' ? 'home' : p.path.replace(/^\/|\/$/g, '').replace(/\W+/g, '-'))}.jpg`) ? `og-${(p.path === '/' ? 'home' : p.path.replace(/^\/|\/$/g, '').replace(/\W+/g, '-'))}.jpg` : 'og.png');
+// Links between pages on the same subject
+const MENU = ['/digital-qr-menu/', '/tools/tamil-menu-card-maker/', '/tools/table-qr-code-stickers/', '/guides/qr-menu-price-in-india/', '/guides/qr-menu-for-restaurants/', '/guides/food-names-in-tamil-and-english/'], CATER = ['/guides/marriage-catering-menu-list-in-tamil/', '/tools/catering-quotation-maker/', '/tools/catering-quantity-calculator/', '/guides/catering-cost-per-plate/', '/digital-qr-menu/'], EVENT = ['/event-estimates/', '/tools/wedding-photography-quotation-maker/', '/guides/wedding-photography-quotation/', '/tools/whatsapp-qr-code/', '/guides/marriage-catering-menu-list-in-tamil/'];
+function related(p) {
+  if (!p.article && !p.tool) return '';
+  const set = [CATER, EVENT, MENU].find((s) => s.slice(0, 4).includes(p.path)) || MENU, l = [...set.filter((x) => x !== p.path).slice(0, 4), '/services/'];
+  return `<section class="sec peach noprint"><div class="wrap split"><h2>Related pages</h2><div class="links">${l.map((x) => { const q = pages.find((z) => z.path === x); return `<a href="${x}"><b>${q.h1 || q.tool || q.name || 'Websites and apps for your business'}</b><span>${q.desc.split(/(?<=[.?]) /)[0]}</span></a>`; }).join('')}</div></div></section>`;
+}
 function ld(p) {
   const g = [org], url = U + p.path;
   if (p.path === '/') g.push({ '@type': 'WebSite', '@id': U + '/#site', name: 'SeptaSpark', alternateName: ['Septa Spark', 'SeptaSpark Technologies', 'septaspark.in'], url: U + '/', publisher: { '@id': U + '/#org' }, inLanguage: 'en-IN' });
@@ -17,7 +25,7 @@ function ld(p) {
   if (p.app) g.push({ '@type': 'SoftwareApplication', name: p.app[0], applicationCategory: p.app[1], operatingSystem: p.app[2], url: p.app[3], description: p.desc, publisher: { '@id': U + '/#org' } });
   if (p.tool) g.push({ '@type': 'WebApplication', name: p.tool, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', url, offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR' }, publisher: { '@id': U + '/#org' } });
   if (p.service) g.push({ '@type': 'Service', serviceType: 'Web and mobile app development', provider: { '@id': U + '/#org' }, areaServed: [{ '@type': 'City', name: 'Chennai' }, { '@type': 'Country', name: 'India' }], url });
-  if (p.article) g.push({ '@type': 'Article', headline: p.h1, description: p.desc, datePublished: DATE, dateModified: DATE, author: { '@id': U + '/#org' }, publisher: { '@id': U + '/#org' }, image: U + '/assets/' + (p.og || 'og.png'), mainEntityOfPage: url });
+  if (p.article) g.push({ '@type': 'Article', headline: p.h1, description: p.desc, datePublished: DATE, dateModified: DATE, author: { '@id': U + '/#org' }, publisher: { '@id': U + '/#org' }, image: U + '/assets/' + OG(p), mainEntityOfPage: url });
   if (p.qa) g.push({ '@type': 'FAQPage', mainEntity: p.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c');
 }
@@ -29,7 +37,7 @@ function live3d(p) {
   return `<canvas id="gl" data-js="/assets/loop.js?v=%V%" aria-hidden="true"></canvas>` + p.body.replace(/<section class="/g, () => { i++; const s = i % 2 ? '-.96' : '.98', art = p.body.includes('page-hero art'), pose = !i ? `.5,.06,1.12,.4,${p.live},.8,${art ? '-.95' : .16},${p.body.includes('art wine') ? 0 : 1}` : i === n - 1 ? `.55,-.05,1.35,${i * 2},#ffd9b8,.74,-.45` : `${s},${i % 2 ? .1 : -.1},.95,${i * 2},${p.live},.36,-.35`; return `<section data-pose="${pose}" class="`; });
 }
 function page(p) {
-  const url = U + p.path, og = U + '/assets/' + (p.og || 'og.png');
+  const url = U + p.path, og = U + '/assets/' + OG(p);
   const crumbs = p.crumb ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / ${p.parent ? `<a href="${p.parent[0]}">${p.parent[1]}</a> / ` : ''}<span aria-current="page">${p.crumb}</span></nav>` : '';
   return `<!doctype html>
 <!-- Built file. Edit _src and run "npm run build". Changes made here are lost at the next build. -->
@@ -67,7 +75,7 @@ ${p.noindex ? '' : `<script type="application/ld+json">${ld(p)}</script>`}
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/favicon.svg" width="34" height="34" alt="">SeptaSpark</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button><nav class="nav" id="nav" aria-label="Main">${nav.map(([u, n]) => `<a href="${u}"${p.path === u ? ' aria-current="page"' : ''}>${n}</a>`).join('')}<a class="btn dark" href="/#contact">Get a free demo</a></nav></div></header>
-<main id="main">${(p.live ? live3d(p) : p.body).replace('%CRUMBS%', crumbs).replaceAll('%V%', V)}</main>
+<main id="main">${((p.live ? live3d(p) : p.body) + related(p)).replace('%CRUMBS%', crumbs).replaceAll('%V%', V)}</main>
 <footer class="foot"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/"><img src="/assets/favicon.svg" width="34" height="34" alt="">SeptaSpark</a><p>Empowering a smarter world with calm software.<br>Chennai, Tamil Nadu, India</p></div><div><h2>Products</h2><ul><li><a href="/digital-qr-menu/">SeptaMenu</a></li><li><a href="/event-estimates/">SeptaEvents</a></li><li><a href="/life-os/">Spark Life OS</a></li><li><a href="/services/">Client services</a></li><li><a href="/about/">About us</a></li></ul></div><div><h2>Free tools</h2><ul><li><a href="/tools/tamil-menu-card-maker/">Tamil menu card maker</a></li><li><a href="/tools/table-qr-code-stickers/">Table QR stickers</a></li><li><a href="/tools/catering-quotation-maker/">Catering quotation</a></li><li><a href="/tools/wedding-photography-quotation-maker/">Photography quotation</a></li><li><a href="/tools/">All free tools</a></li><li><a href="/guides/">All guides</a></li></ul></div><div><h2>Contact</h2><ul><li><a href="mailto:contact@septaspark.in">contact@septaspark.in</a></li><li><a href="https://www.instagram.com/septaspark/">Instagram</a></li><li><a href="https://www.linkedin.com/in/septaspark-undefined-a63b31459/">LinkedIn</a></li><li><a href="https://github.com/SeptaSpark">GitHub</a></li></ul></div></div><div class="foot-end"><span>© 2027 SeptaSpark Technologies</span><a href="/privacy/">Privacy</a></div></div></footer>
 </body>
 </html>
