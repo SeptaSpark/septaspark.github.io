@@ -20,7 +20,7 @@ const loop = $('#gl');
 if (loop && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
   const go = () => import(loop.dataset.js).catch(() => {});
   // Phones show a still picture until the first touch or scroll, so the page opens fast
-  if (matchMedia('(max-width: 899px)').matches) { const on = ['scroll', 'touchstart', 'pointerdown', 'keydown'], first = () => { on.forEach((e) => removeEventListener(e, first)); go(); }; on.forEach((e) => addEventListener(e, first, { passive: true })); }
+  if (matchMedia('(pointer: coarse) and (max-width: 899px)').matches) { const on = ['scroll', 'touchstart', 'pointerdown', 'keydown'], first = () => { on.forEach((e) => removeEventListener(e, first)); go(); }; on.forEach((e) => addEventListener(e, first, { passive: true })); }
   else addEventListener('load', () => (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(go, { timeout: 2500 }));
 }
 
