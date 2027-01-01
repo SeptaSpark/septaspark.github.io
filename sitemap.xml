@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://septaspark.in/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://menu.septaspark.in/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://events.septaspark.in/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>0.9</priority>
-  </url>
+  <url><loc>https://septaspark.in/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://septaspark.in/digital-qr-menu/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://septaspark.in/event-estimates/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://septaspark.in/life-os/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://septaspark.in/services/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://septaspark.in/guides/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://septaspark.in/guides/qr-menu-for-restaurants/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://septaspark.in/guides/wedding-photography-quotation/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://septaspark.in/guides/catering-cost-per-plate/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://septaspark.in/tools/whatsapp-qr-code/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://septaspark.in/privacy/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>
