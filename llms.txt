@@ -5,6 +5,8 @@
 - Website: https://septaspark.github.io/
 - Contact: septasparktechnology@gmail.com
 - GitHub: https://github.com/SeptaSpark
+- Instagram: https://www.instagram.com/septaspark/
+- LinkedIn: https://www.linkedin.com/in/septaspark-undefined-a63b31459/
 
 ## Flagship Products
 - Quantra Life OS: Offline-first personal finance, workout & wellness Android app (100% private on-device storage with optional Google Drive backup).
