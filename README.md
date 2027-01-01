@@ -11,7 +11,8 @@ The website of SeptaSpark Technologies, served by GitHub Pages from the `main` b
 | Guides | `_src/pages/guides.mjs` |
 | QR tool, privacy, 404 | `_src/pages/other.mjs` |
 | Colours and layout | `_src/site.css` |
-| 3D spark | `_src/js/hero.js` |
+| 3D loop on the home page | `_src/js/loop.js`, and the `data-pose` values in `home.mjs` |
+| 3D spark used in share images | `_src/js/hero.js` |
 
 ```
 cd _src

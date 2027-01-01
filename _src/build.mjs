@@ -5,7 +5,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)), out = path.join(here,
 process.chdir(here);
 fs.rmSync(A, { recursive: true, force: true }); fs.mkdirSync(A, { recursive: true });
 fs.cpSync('static', A, { recursive: true });
-await build({ entryPoints: { hero: 'js/hero.js', main: 'js/main.js', qr: 'js/qr.js', card: 'js/card.js', quote: 'js/quote.js', qty: 'js/qty.js', sticker: 'js/sticker.js', site: 'site.css' }, bundle: true, minify: true, format: 'esm', target: 'es2022', outdir: A, external: ['/assets/*'], legalComments: 'none' });
+await build({ entryPoints: { loop: 'js/loop.js', main: 'js/main.js', qr: 'js/qr.js', card: 'js/card.js', quote: 'js/quote.js', qty: 'js/qty.js', sticker: 'js/sticker.js', site: 'site.css' }, bundle: true, minify: true, format: 'esm', target: 'es2022', outdir: A, external: ['/assets/*'], legalComments: 'none' });
 const V = crypto.createHash('sha1').update(fs.readdirSync(A).filter((f) => /\.(js|css)$/.test(f)).sort().map((f) => fs.readFileSync(path.join(A, f))).join('')).digest('hex').slice(0, 8);
 const org = { '@type': 'Organization', '@id': U + '/#org', name: 'SeptaSpark Technologies', alternateName: 'SeptaSpark', url: U + '/', logo: U + '/assets/logo-512.png', email: 'contact@septaspark.in', address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' }, sameAs: ['https://github.com/SeptaSpark', 'https://www.instagram.com/septaspark/'] };
 const strip = (s) => s.replace(/<[^>]+>/g, '');
@@ -48,11 +48,12 @@ ${p.path === '/' ? '<meta name="msvalidate.01" content="0E09320971ABC3EE9777A07F
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${V}">
 <script type="module" src="/assets/main.js?v=${V}"></script>${p.js ? `\n<script type="module" src="/assets/${p.js}?v=${V}"></script>` : ''}
 ${p.noindex ? '' : `<script type="application/ld+json">${ld(p)}</script>`}
 </head>
-<body>
+<body${p.cls ? ` class="${p.cls}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/favicon.svg" width="34" height="34" alt="">SeptaSpark</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button><nav class="nav" id="nav" aria-label="Main">${nav.map(([u, n]) => `<a href="${u}"${p.path === u ? ' aria-current="page"' : ''}>${n}</a>`).join('')}<a class="btn dark" href="/#contact">Get a free demo</a></nav></div></header>

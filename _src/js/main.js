@@ -15,10 +15,10 @@ if (nb) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); nb.focus(); } });
 }
 
-// 3D spark: wide screens only, after the page has settled
-const hero = $('.hero-art');
-if (hero && matchMedia('(min-width: 900px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-  const go = () => import(hero.dataset.js).then((m) => { const d = document.createElement('div'); d.className = 'hero-canvas'; hero.append(d); m.mount(d); requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('live'))); }).catch(() => {});
+// 3D loop on the home page: after the page has settled, and not for people who asked for less motion or data
+const loop = $('#gl');
+if (loop && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  const go = () => import(loop.dataset.js).catch(() => {});
   addEventListener('load', () => (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(go, { timeout: 2500 }));
 }
 
