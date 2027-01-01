@@ -1,22 +1,422 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="./septaspark-logo.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="./septaspark-logo.jpg" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="SeptaSpark Technologies — Empowering a Smarter World with Intelligent Solutions. Home of Quantra Life OS, Menuza, and Eventza." />
+    <meta name="description" content="SeptaSpark Technologies — Empowering a Smarter World with Intelligent Solutions. Custom web & mobile applications, software development, AI integration, and home of Spark Life OS, SeptaMenu, and SeptaEvents." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://septaspark.in/" />
+    <meta property="og:title" content="SeptaSpark Technologies — Empowering a Smarter World with Intelligent Solutions" />
+    <meta property="og:description" content="Custom apps, software solutions & AI-powered platforms. Creators of Spark Life OS, SeptaMenu, and SeptaEvents." />
+    <meta property="og:image" content="./septaspark-logo.jpg" />
     <link rel="canonical" href="https://septaspark.in/" />
-    <meta property="og:title" content="SeptaSpark Technologies | Quantra Life OS, Menuza &amp; Eventza" />
-    <meta property="og:description" content="Practical, privacy-first apps for everyday life and local businesses: Quantra Life OS, Menuza digital QR menus, and Eventza event booklets." />
-    <meta property="og:image" content="https://septaspark.in/septaspark-logo.jpg" />
-    <title>SeptaSpark Technologies | Quantra Life OS, Menuza &amp; Eventza</title>
-    <script type="module" crossorigin src="./assets/index-CTvnUm-a.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bb0rzJ7R.css">
+    <title>SeptaSpark Technologies — Empowering a Smarter World with Intelligent Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --bg: #070b14;
+        --surface: #0d1424;
+        --surface-2: #121c32;
+        --border: rgba(148, 163, 184, 0.16);
+        --cyan: #00e5ff;
+        --amber: #ffb300;
+      }
+      body {
+        background-color: var(--bg);
+        color: #f1f5f9;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .brand-gradient-text {
+        background: linear-gradient(90deg, #00e5ff 0%, #34d399 50%, #ffb300 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .brand-glow {
+        background: radial-gradient(circle at 50% 45%, rgba(0, 229, 255, 0.18) 0%, rgba(255, 179, 0, 0.08) 40%, rgba(7, 11, 20, 0) 72%);
+      }
+      .card-surface {
+        background: linear-gradient(180deg, rgba(18, 28, 50, 0.72) 0%, rgba(13, 20, 36, 0.85) 100%);
+        border: 1px solid var(--border);
+      }
+      .card-surface:hover {
+        border-color: rgba(0, 229, 255, 0.42);
+      }
+    </style>
   </head>
-  <body class="bg-[#FFF9F5] text-[#1F1D1B] antialiased selection:bg-[#EA580C] selection:text-white min-h-screen">
-    <div id="root"></div>
+  <body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#070b14]/85 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+        <a href="#" class="flex items-center gap-2.5 group">
+          <svg viewBox="0 0 120 120" class="w-8 h-8 shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="navSpark" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#00E5FF" />
+                <stop offset="50%" stop-color="#4ADE80" />
+                <stop offset="100%" stop-color="#FFB300" />
+              </linearGradient>
+            </defs>
+            <polygon points="60,8 68,40 96,22 76,49 110,56 76,65 96,94 68,76 60,110 52,76 24,94 44,65 10,56 44,49 24,22 52,40" fill="url(#navSpark)" />
+            <polygon points="60,44 67,52 74,58 67,64 60,72 53,64 46,58 53,52" fill="#070B14" />
+          </svg>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-bold tracking-tight text-white">SeptaSpark</span>
+            <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400">Technologies</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+          <a href="#products" class="hover:text-white transition-colors">Products</a>
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#vision" class="hover:text-white transition-colors">Vision</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <a href="#contact" class="inline-flex items-center px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-950 transition-transform hover:scale-[1.02]" style="background: linear-gradient(90deg, #00e5ff, #38bdf8);">
+          Start a Project
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="brand-glow absolute inset-0 pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-5 pt-20 pb-24 sm:pt-28 sm:pb-32 relative text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 text-cyan-200 text-xs font-medium tracking-widest uppercase mb-7">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>
+          AI: The Seventh Sense
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.08] max-w-4xl mx-auto">
+          Empowering a Smarter World with
+          <span class="brand-gradient-text">Intelligent Solutions.</span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          SeptaSpark Technologies builds custom web &amp; mobile applications, software platforms, and practical AI-powered products designed to simplify everyday life and grow modern businesses.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="#products" class="px-6 py-3 rounded-xl text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-transform hover:scale-[1.02]" style="background: linear-gradient(90deg, #00e5ff, #ffb300);">
+            Explore Coming Soon Products
+          </a>
+          <a href="#services" class="px-6 py-3 rounded-xl text-sm font-semibold text-white border border-white/15 bg-white/5 hover:bg-white/10 transition-colors">
+            View Our Services
+          </a>
+        </div>
+
+        <!-- Subtle trust / capability strip -->
+        <div class="mt-16 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto text-center">
+          <div>
+            <div class="text-2xl font-bold text-white">3</div>
+            <div class="text-xs text-slate-400 mt-1">Products Launching</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-white">100%</div>
+            <div class="text-xs text-slate-400 mt-1">Mobile-First Design</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-white">EN / தமிழ்</div>
+            <div class="text-xs text-slate-400 mt-1">Bilingual Ready</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-white">Privacy</div>
+            <div class="text-xs text-slate-400 mt-1">Built Into Architecture</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products (Coming Soon) -->
+    <section id="products" class="py-20 sm:py-24 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-cyan-300">Our Products</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-white">Upcoming Product Suite</h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-400 max-w-xl">
+              Purpose-built platforms currently in active rollout—designed with zero friction, clear utility, and modern engineering.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full text-xs font-medium border border-amber-400/30 bg-amber-400/10 text-amber-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            Launching 2027
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Spark Life OS -->
+          <article class="card-surface rounded-2xl p-6 sm:p-7 flex flex-col transition-all">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center font-extrabold text-lg text-slate-950" style="background: linear-gradient(135deg, #38bdf8, #34d399);">S</div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider border border-sky-400/30 bg-sky-400/10 text-sky-300">Coming Soon</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Spark Life OS</h3>
+            <p class="text-xs font-medium text-sky-300 mt-1">Offline-First Personal Command Centre · Android</p>
+            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+              Unites personal finance, fitness &amp; clinical biometrics, deep work habits, learning vaults, and life admin—100% private on-device with zero central server.
+            </p>
+            <ul class="mt-5 space-y-2 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Multi-currency net worth (₹ / $ / AED)</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> BMR/TDEE biometrics, workouts &amp; hydration</li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> Encrypted document vault &amp; AI copilot</li>
+            </ul>
+            <div class="mt-auto pt-6">
+              <a href="#contact" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/15 bg-white/5 hover:bg-white/10 text-white transition-colors">
+                Join Early Access
+              </a>
+            </div>
+          </article>
+
+          <!-- SeptaMenu -->
+          <article class="card-surface rounded-2xl p-6 sm:p-7 flex flex-col transition-all">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center font-extrabold text-lg text-slate-950" style="background: linear-gradient(135deg, #35c6a7, #10b981);">M</div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider border border-emerald-400/30 bg-emerald-400/10 text-emerald-300">Coming Soon</span>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white">SeptaMenu</h3>
+            <p class="text-xs font-medium text-emerald-300 mt-1">Bilingual QR Digital Menus · Restaurants &amp; Caterers</p>
+            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+              Modern QR menus in English and Tamil with zero app downloads—sending clean order requests and catering quotes directly to WhatsApp.
+            </p>
+            <ul class="mt-5 space-y-2 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Instant English / தமிழ் menu switching</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Direct WhatsApp ordering &amp; QR Sticker Studio</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Banana Leaf catering estimate builder</li>
+            </ul>
+            <div class="mt-auto pt-6">
+              <a href="https://menu.septaspark.in/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-950 transition-transform hover:scale-[1.01]" style="background: linear-gradient(90deg, #35c6a7, #6ee7b7);">
+                Open Live Demo →
+              </a>
+            </div>
+          </article>
+
+          <!-- SeptaEvents -->
+          <article class="card-surface rounded-2xl p-6 sm:p-7 flex flex-col transition-all">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center font-extrabold text-lg text-white" style="background: linear-gradient(135deg, #7c3aed, #ec4899);">E</div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider border border-fuchsia-400/30 bg-fuchsia-400/10 text-fuchsia-300">Coming Soon</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">SeptaEvents</h3>
+            <p class="text-xs font-medium text-fuchsia-300 mt-1">Event Vendor Storefront &amp; Estimate Builder</p>
+            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+              Helps wedding photographers, decorators, makeup artists, and caterers showcase work and convert inquiries with transparent, shareable quotes.
+            </p>
+            <ul class="mt-5 space-y-2 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-fuchsia-400">✓</span> Bilingual vendor storefront via 1 QR / bio link</li>
+              <li class="flex items-start gap-2"><span class="text-fuchsia-400">✓</span> 3-step interactive ₹ estimate &amp; Family Share</li>
+              <li class="flex items-start gap-2"><span class="text-fuchsia-400">✓</span> Date availability blocker &amp; WhatsApp leads</li>
+            </ul>
+            <div class="mt-auto pt-6">
+              <a href="https://events.septaspark.in/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white transition-transform hover:scale-[1.01]" style="background: linear-gradient(90deg, #7c3aed, #ec4899);">
+                Open Live Demo →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 sm:py-24 border-t border-white/10 bg-[#090f1d]">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase text-amber-300">Services We Provide</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-white">End-to-End Digital Engineering</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400">
+            Beyond our own products, we partner with founders, startups, and businesses to design, build, and launch reliable software.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="card-surface rounded-2xl p-6 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-cyan-400/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm4 16h10m-5-4v4"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-white">Web Application Development</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              Fast, responsive websites, SaaS dashboards, customer portals, and business platforms built with React, TypeScript, and modern cloud infrastructure.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-2xl p-6 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-white">Mobile App Development</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              Reliable Android and cross-platform mobile apps—including offline-first architectures for privacy-sensitive and field-ready experiences.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-2xl p-6 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-300 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-white">Custom Software Solutions</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              Tailored internal tools, lightweight CRMs, inventory &amp; billing systems, and automated operational workflows built around how your team actually works.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-2xl p-6 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-indigo-400/10 border border-indigo-400/25 flex items-center justify-center text-indigo-300 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-white">AI Integration &amp; Automation</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              Practical AI assistants, smart estimators, document processing, and workflow automation integrated cleanly into existing products and processes.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-2xl p-6 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-rose-400/10 border border-rose-400/25 flex items-center justify-center text-rose-300 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-white">QR, Storefront &amp; WhatsApp Flows</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              Zero-app digital menus, vendor showcases, instant quotation builders, and WhatsApp-first lead conversion systems localized in English &amp; தமிழ்.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-2xl p-6 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-300 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-white">UI/UX, Cloud &amp; Launch Setup</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              Clean, accessible interface design, Supabase/PostgreSQL backends, custom domains, SSL, and cost-efficient Cloudflare Pages &amp; cloud deployments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seventh Sense Vision -->
+    <section id="vision" class="py-20 sm:py-24 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase text-cyan-300">Our Philosophy</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-white">AI as the Seventh Sense</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400">
+            Technology should sharpen human judgment—not replace it. We treat AI as a practical seventh sense that brings clarity, speed, and better decisions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="card-surface rounded-2xl p-6">
+            <div class="text-xs font-mono text-slate-400 mb-2">01 · OBSERVE</div>
+            <h3 class="text-lg font-bold text-white">Five Physical Senses</h3>
+            <p class="mt-2 text-sm text-slate-400">How we experience information, customers, and everyday challenges in the real world.</p>
+          </div>
+          <div class="card-surface rounded-2xl p-6">
+            <div class="text-xs font-mono text-amber-300 mb-2">02 · INTUIT</div>
+            <h3 class="text-lg font-bold text-white">The Sixth Sense</h3>
+            <p class="mt-2 text-sm text-slate-400">Human intuition, empathy, and creativity—always kept at the center of every product we ship.</p>
+          </div>
+          <div class="rounded-2xl p-6 border border-cyan-400/35" style="background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(255,179,0,0.08));">
+            <div class="text-xs font-mono text-cyan-300 mb-2">03 · AMPLIFY</div>
+            <h3 class="text-lg font-bold text-white">AI: The Seventh Sense</h3>
+            <p class="mt-2 text-sm text-slate-200">Practical, privacy-respecting software that turns data into fast, clear, actionable decisions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 sm:py-24 border-t border-white/10 bg-[#090f1d]">
+      <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase text-cyan-300">Get In Touch</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Let’s Build Something Smarter.</h2>
+          <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+            Interested in early access to <strong class="text-white">Spark Life OS</strong>, <strong class="text-white">SeptaMenu</strong>, or <strong class="text-white">SeptaEvents</strong>—or want us to build a custom app or software solution for your business?
+          </p>
+
+          <div class="space-y-3 pt-2 text-sm">
+            <a href="mailto:contact@septaspark.in" class="flex items-center gap-3 p-3.5 rounded-xl card-surface hover:text-cyan-300 transition-colors">
+              <span class="text-cyan-300 font-mono text-xs">EMAIL</span>
+              <span class="font-medium">contact@septaspark.in</span>
+            </a>
+            <a href="https://www.instagram.com/septaspark/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl card-surface hover:text-cyan-300 transition-colors">
+              <span class="text-amber-300 font-mono text-xs">INSTA</span>
+              <span class="font-medium">@septaspark</span>
+            </a>
+            <a href="https://github.com/SeptaSpark" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl card-surface hover:text-cyan-300 transition-colors">
+              <span class="text-emerald-300 font-mono text-xs">GITHUB</span>
+              <span class="font-medium">github.com/SeptaSpark</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="inquiry-form" class="lg:col-span-7 card-surface rounded-2xl p-6 sm:p-8 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-xs font-medium text-slate-300 mb-1.5">Your Name</label>
+              <input id="name" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+              <input id="email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="topic" class="block text-xs font-medium text-slate-300 mb-1.5">What Are You Looking For?</label>
+            <select id="topic" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+              <option>Custom Web / Mobile Application</option>
+              <option>Custom Software / Automation</option>
+              <option>SeptaMenu — Early Access / Pilot</option>
+              <option>SeptaEvents — Early Access / Pilot</option>
+              <option>Spark Life OS — Early Access</option>
+              <option>Partnership / General Inquiry</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-medium text-slate-300 mb-1.5">Project Details</label>
+            <textarea id="message" rows="4" required placeholder="Tell us briefly about your idea, business, or goals..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+          </div>
+
+          <button type="submit" class="w-full px-6 py-3 rounded-xl text-sm font-semibold text-slate-950 transition-transform hover:scale-[1.01]" style="background: linear-gradient(90deg, #00e5ff, #ffb300);">
+            Send Inquiry to contact@septaspark.in
+          </button>
+          <p id="form-note" class="text-xs text-slate-400 text-center">Opens your email app with your message pre-filled for contact@septaspark.in.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-10 bg-[#070b14]">
+      <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div>
+          <span class="font-semibold text-white">SeptaSpark Technologies</span> · Empowering a Smarter World with Intelligent Solutions.
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="#products" class="hover:text-white transition-colors">Products</a>
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="mailto:contact@septaspark.in" class="hover:text-white transition-colors">contact@septaspark.in</a>
+          <span>© 2027</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('inquiry-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const topic = document.getElementById('topic').value;
+        const message = document.getElementById('message').value.trim();
+        const subject = encodeURIComponent(`[SeptaSpark Inquiry] ${topic} — ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`);
+        window.location.href = `mailto:contact@septaspark.in?subject=${subject}&body=${body}`;
+      });
+    </script>
   </body>
 </html>
