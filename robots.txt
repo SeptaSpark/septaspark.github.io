@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://septaspark.github.io/sitemap.xml
+Sitemap: https://septaspark.in/sitemap.xml
