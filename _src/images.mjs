@@ -6,6 +6,7 @@ const mark = (bg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64
 fs.writeFileSync(S + 'favicon.svg', mark(true)); fs.writeFileSync(S + 'spark.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><polygon fill="#ea580c" points="${pts(31, 12.5, 32)}"/></svg>`);
 await sharp(Buffer.from(mark(true)), { density: 600 }).resize(180).png().toFile(S + 'apple-touch-icon.png');
 await sharp(Buffer.from(mark(true)), { density: 600 }).resize(48).png().toFile(S + 'favicon-48.png');
+for (const n of [96, 192]) await sharp(Buffer.from(mark(true)), { density: 900 }).resize(n).png().toFile(S + `icon-${n}.png`);
 await sharp(Buffer.from(mark(true)), { density: 900 }).resize(512).png().toFile(S + 'logo-512.png');
 const hero = (await build({ entryPoints: ['js/hero.js'], bundle: true, write: false, format: 'iife', minify: true })).outputFiles[0].text;
 const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });

@@ -42,7 +42,7 @@ if (md) {
   const draw = () => {
     $('.dishes', md).innerHTML = items.map((d) => `<li><div><b${ta ? ' lang="ta"' : ''}>${ta ? d.ta : d.en}</b><span>${inr(d.p)}</span></div><div class="step"><button type="button" data-q="-1" data-id="${d.id}" aria-label="One less ${d.en}"${qty[d.id] ? '' : ' disabled'}>−</button><output>${qty[d.id] || 0}</output><button type="button" data-q="1" data-id="${d.id}" aria-label="One more ${d.en}">+</button></div></li>`).join('');
     const on = items.filter((d) => qty[d.id]), sum = on.reduce((t, d) => t + d.p * qty[d.id], 0);
-    $('.bubble', md).textContent = on.length ? `Hello, I would like to place an order request.\n\nTable: T04\n\n${on.map((d, i) => `${i + 1}. ${d.en} x ${qty[d.id]}: ${inr(d.p * qty[d.id])}`).join('\n')}\n\nSubtotal: ${inr(sum)}\n\nPlease confirm availability and the final amount.` : 'Add a dish to see the message.';
+    $('.bubble', md).lang = ta ? 'ta' : 'en'; $('.bubble', md).textContent = on.length ? (ta ? `வணக்கம், நான் ஆர்டர் கொடுக்க விரும்புகிறேன்.\n\nமேசை: T04\n\n${on.map((d, i) => `${i + 1}. ${d.ta} x ${qty[d.id]}: ${inr(d.p * qty[d.id])}`).join('\n')}\n\nமொத்தம்: ${inr(sum)}\n\nதயவுசெய்து இருப்பையும் இறுதித் தொகையையும் உறுதிப்படுத்தவும்.` : `Hello, I would like to place an order request.\n\nTable: T04\n\n${on.map((d, i) => `${i + 1}. ${d.en} x ${qty[d.id]}: ${inr(d.p * qty[d.id])}`).join('\n')}\n\nSubtotal: ${inr(sum)}\n\nPlease confirm availability and the final amount.`) : ta ? 'செய்தியைப் பார்க்க ஒரு உணவைச் சேர்க்கவும்.' : 'Add a dish to see the message.';
   };
   md.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;

@@ -5,11 +5,12 @@
 Contact: contact@septaspark.in
 
 ## Pages
-- [SeptaSpark Technologies | QR Menus, Event Tools and Custom Apps, Chennai](https://septaspark.in/): SeptaSpark builds QR menus, event estimate pages and custom web and Android apps for small businesses in Chennai and across India. Try live demos free.
+- [SeptaSpark | QR Menus, Event Tools and App Development, Chennai](https://septaspark.in/): SeptaSpark (Septa Spark) is a Chennai software company. QR menus for restaurants, estimate pages for event vendors, and custom web and Android apps.
 - [Digital QR Menu for Restaurants in Tamil and English | SeptaMenu](https://septaspark.in/digital-qr-menu/): QR menu for restaurants and caterers in Chennai. Customers scan, read in English or Tamil and send the order on WhatsApp. No app needed. Try the free demo.
 - [Estimate Page for Wedding Photographers and Event Vendors | SeptaEvents](https://septaspark.in/event-estimates/): One page for your work, packages and dates. Families build an approximate estimate in English or Tamil and send it to you on WhatsApp. Try the free demo.
 - [Spark Life OS | Private Android App for Money, Fitness and Habits](https://septaspark.in/life-os/): Track spending, workouts and habits in one Android app that keeps your data on your own phone. No central server, optional Google Drive backup. Join early.
 - [Web and Mobile App Development in Chennai | SeptaSpark](https://septaspark.in/services/): Websites, web apps, Android apps, WhatsApp tools and automation for small businesses. Based in Chennai, working across India. See a preview before you pay.
+- [About SeptaSpark Technologies (Septa Spark), Chennai](https://septaspark.in/about/): SeptaSpark, also searched as Septa Spark, is a small software company in Chennai. What our name means, what we make and how to reach us.
 - [Guides for Restaurants, Caterers and Event Vendors | SeptaSpark](https://septaspark.in/guides/): Short practical guides for small businesses in India: setting up a QR menu, pricing catering per plate and writing a wedding photography quotation.
 - [How to Set Up a QR Menu for Your Restaurant: A Simple Guide](https://septaspark.in/guides/qr-menu-for-restaurants/): How to make a QR code menu for a small restaurant in India: what to put on it, Tamil and English, sticker size, testing, and the mistakes that annoy customers.
 - [Wedding Photography Quotation Format: Checklist and Sample](https://septaspark.in/guides/wedding-photography-quotation/): What to include in a wedding photography quotation in India: coverage, team, albums, travel, payment and dates. With a sample message you can copy for WhatsApp.
