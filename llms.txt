@@ -3,12 +3,20 @@
 > Empowering a Smarter World with Intelligent Solutions.
 
 - Website: https://septaspark.in/
-- Contact: septasparktechnology@gmail.com
+- Email: contact@septaspark.in
 - GitHub: https://github.com/SeptaSpark
 - Instagram: https://www.instagram.com/septaspark/
 - LinkedIn: https://www.linkedin.com/in/septaspark-undefined-a63b31459/
 
-## Flagship Products
-- Quantra Life OS: Offline-first personal finance, workout & wellness Android app (100% private on-device storage with optional Google Drive backup).
-- Menuza: Bilingual (English & Tamil) flip-book digital QR menu for restaurants and cafes with printable table stickers, card scanning, and WhatsApp order requests.
-- Eventza: Event vendor storefront & 3-step instant estimate builder (EN / Tamil) with structured WhatsApp booking inquiries.
+## Products
+- SeptaMenu (Live Demo): https://menu.septaspark.in/ — Bilingual (English & Tamil) QR digital menu for restaurants and caterers with WhatsApp ordering, QR Sticker Studio, and Banana Leaf catering estimate builder.
+- SeptaEvents (Live Demo): https://events.septaspark.in/ — Event vendor storefront & 3-step interactive INR estimate builder with Family Share, date availability blocker, and WhatsApp lead conversion.
+- Spark Life OS (Coming Soon): Offline-first Android personal command centre uniting multi-currency personal finance, biometrics, habits, and an encrypted document vault.
+
+## Services
+- Custom Web Application Development (React, TypeScript, cloud dashboards & portals)
+- Mobile App Development (Android & offline-first cross-platform apps)
+- Custom Software Solutions (CRMs, billing, inventory & internal tools)
+- AI Integration & Workflow Automation
+- QR Menus, Vendor Storefronts & WhatsApp Flows (English & Tamil)
+- UI/UX, Cloud & Custom Domain Launch Setup
