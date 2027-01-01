@@ -9,6 +9,6 @@
 - LinkedIn: https://www.linkedin.com/in/septaspark-undefined-a63b31459/
 
 ## Flagship Products
-- Quantra Life OS: Offline-first personal finance, workout & wellness Android app (100% private on-device storage with optional Google Drive backup).
-- Menuza: Bilingual (English & Tamil) flip-book digital QR menu for restaurants and cafes with printable table stickers, card scanning, and WhatsApp order requests.
-- Eventza: Event vendor storefront & 3-step instant estimate builder (EN / Tamil) with structured WhatsApp booking inquiries.
+- Spark Life OS: Offline-first personal finance, workout & wellness Android app (100% private on-device storage with optional Google Drive backup).
+- SeptaMenu: Bilingual (English & Tamil) flip-book digital QR menu for restaurants and cafes with printable table stickers, card scanning, and WhatsApp order requests.
+- SeptaEvents: Event vendor storefront & 3-step instant estimate builder (EN / Tamil) with structured WhatsApp booking inquiries.
