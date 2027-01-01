@@ -1,0 +1,5 @@
+export const phone = (f, alt, eager) => `<div class="phone"><img src="/assets/${f}.webp" width="500" height="1082" alt="${alt}"${eager ? '' : ' loading="lazy"'}></div>`;
+export const faq = (qa) => `<div class="faq">${qa.map(([q, a]) => `<details><summary>${q}</summary><p>${a.replace('contact@septaspark.in', '<a href="mailto:contact@septaspark.in">contact@septaspark.in</a>')}</p></details>`).join('')}</div>`;
+export const grid3 = (rows) => `<ul class="grid3">${rows.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>`;
+export const flow = (rows) => `<ol class="flow">${rows.map(([h, p]) => `<li><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>`;
+export const cta = (h, p, t, b = 'Ask for a free demo') => `<section class="sec contact"><div class="wrap" style="display:block"><div class="head" style="margin:0"><h2>${h}</h2><p class="lead">${p}</p><div class="btns"><a class="btn" href="mailto:contact@septaspark.in?subject=${encodeURIComponent(t)}">${b}</a><a class="btn line" href="/#contact">Use the form</a></div></div></div></section>`;

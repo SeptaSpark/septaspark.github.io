@@ -1,0 +1,8 @@
+{
+  "name": "septaspark-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "images": "node images.mjs" },
+  "dependencies": { "@fontsource-variable/figtree": "*", "qrcode-generator": "*", "three": "*" },
+  "devDependencies": { "esbuild": "*", "playwright-core": "*", "sharp": "*" }
+}
