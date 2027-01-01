@@ -3,9 +3,10 @@
 > Empowering a Smarter World with Intelligent Solutions.
 
 - Website: https://septaspark.github.io/
+- Contact: septasparktechnology@gmail.com
 - GitHub: https://github.com/SeptaSpark
 
 ## Flagship Products
 - Quantra Life OS: Offline-first personal finance, workout & wellness Android app (100% private on-device storage with optional Google Drive backup).
 - Menuza: Bilingual (English & Tamil) flip-book digital QR menu for restaurants and cafes with printable table stickers, card scanning, and WhatsApp order requests.
-- Eventza: Digital event & wedding booklet combining schedules, venue map links, catering menus, and guest updates in one scan.
+- Eventza: Event vendor storefront & 3-step instant estimate builder (EN / Tamil) with structured WhatsApp booking inquiries.
