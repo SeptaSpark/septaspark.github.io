@@ -65,12 +65,13 @@ ${p.path === '/' ? '<meta name="msvalidate.01" content="0E09320971ABC3EE9777A07F
 <meta name="twitter:description" content="${attr(p.desc)}">
 <meta name="twitter:image" content="${og}">
 <meta name="twitter:image:alt" content="${attr(p.title)}">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
-<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${V}">
@@ -93,7 +94,11 @@ const live = pages.filter((p) => !p.noindex);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map((p) => `  <url><loc>${U + p.path}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${U}/sitemap.xml\n`);
 fs.writeFileSync(path.join(out, 'llms.txt'), `# SeptaSpark Technologies\n\n> A small software team in Chennai, India. QR menus for restaurants, estimate pages for event vendors, and custom web and Android apps.\n\nContact: contact@septaspark.in\n\n## Pages\n${live.map((p) => `- [${p.title}](${U + p.path}): ${p.desc}`).join('\n')}\n\n## Live demos\n- SeptaMenu: https://menu.septaspark.in/\n- SeptaEvents: https://events.septaspark.in/\n`);
-fs.writeFileSync(path.join(out, 'site.webmanifest'), JSON.stringify({ name: 'SeptaSpark', short_name: 'SeptaSpark', start_url: '/', display: 'browser', background_color: '#fff3eb', theme_color: '#fff3eb', icons: [{ src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/logo-512.png', sizes: '512x512', type: 'image/png' }] }));
-// ICO holding one 48px PNG
+fs.writeFileSync(path.join(out, 'site.webmanifest'), JSON.stringify({ name: 'SeptaSpark', short_name: 'SeptaSpark', start_url: '/', display: 'browser', background_color: '#fff3eb', theme_color: '#fff3eb', icons: [{ src: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/logo-512.png', sizes: '512x512', type: 'image/png' }] }));
+// Root favicon PNGs (copied from existing official brand assets) + ICO holding one 48px PNG
+fs.copyFileSync('static/favicon-48.png', path.join(out, 'favicon-48x48.png'));
+fs.copyFileSync('static/icon-96.png', path.join(out, 'favicon-96x96.png'));
+fs.copyFileSync('static/icon-192.png', path.join(out, 'favicon-192x192.png'));
+fs.copyFileSync('static/apple-touch-icon.png', path.join(out, 'apple-touch-icon.png'));
 const png = fs.readFileSync('static/favicon-48.png'), h = Buffer.alloc(22); h.writeUInt16LE(1, 2); h.writeUInt16LE(1, 4); h[6] = 48; h[7] = 48; h.writeUInt16LE(1, 10); h.writeUInt16LE(32, 12); h.writeUInt32LE(png.length, 14); h.writeUInt32LE(22, 18); fs.writeFileSync(path.join(out, 'favicon.ico'), Buffer.concat([h, png]));
 console.log('built', pages.length, 'pages', V);
