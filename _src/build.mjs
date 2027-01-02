@@ -7,7 +7,7 @@ fs.rmSync(A, { recursive: true, force: true }); fs.mkdirSync(A, { recursive: tru
 fs.cpSync('static', A, { recursive: true });
 await build({ entryPoints: { loop: 'js/loop.js', main: 'js/main.js', qr: 'js/qr.js', card: 'js/card.js', quote: 'js/quote.js', qty: 'js/qty.js', sticker: 'js/sticker.js', site: 'site.css' }, bundle: true, minify: true, format: 'esm', target: 'es2022', outdir: A, external: ['/assets/*'], legalComments: 'none' });
 const V = crypto.createHash('sha1').update(fs.readdirSync(A).filter((f) => /\.(js|css)$/.test(f)).sort().map((f) => fs.readFileSync(path.join(A, f))).join('')).digest('hex').slice(0, 8);
-const org = { '@type': 'Organization', '@id': U + '/#org', name: 'SeptaSpark Technologies', alternateName: ['SeptaSpark', 'Septa Spark', 'Septa Spark Technologies'], url: U + '/', logo: { '@type': 'ImageObject', url: U + '/assets/logo-512.png', width: 512, height: 512 }, image: U + '/assets/logo-512.png', slogan: 'Calm software for a smarter world', knowsAbout: ['QR menu for restaurants', 'Web application development', 'Android app development', 'WhatsApp ordering', 'Event estimates'], email: 'contact@septaspark.in', address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' }, sameAs: ['https://github.com/SeptaSpark', 'https://www.instagram.com/septaspark/', 'https://www.linkedin.com/in/septaspark-undefined-a63b31459/'] };
+const org = { '@type': 'Organization', '@id': U + '/#org', name: 'SeptaSpark Technologies', alternateName: ['SeptaSpark', 'Septa Spark', 'Septa Spark Technologies'], url: U + '/', logo: { '@type': 'ImageObject', url: U + '/assets/logo-512.png', width: 512, height: 512 }, image: U + '/assets/logo-512.png', slogan: 'Calm software for a smarter world', knowsAbout: ['QR menu for restaurants', 'Web application development', 'Android app development', 'WhatsApp ordering', 'Event estimates'], email: 'contact@septaspark.in', address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' }, sameAs: ['https://github.com/SeptaSpark', 'https://www.instagram.com/septaspark/'] };
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const OG = (p) => p.og || (fs.existsSync(`static/og-${(p.path === '/' ? 'home' : p.path.replace(/^\/|\/$/g, '').replace(/\W+/g, '-'))}.jpg`) ? `og-${(p.path === '/' ? 'home' : p.path.replace(/^\/|\/$/g, '').replace(/\W+/g, '-'))}.jpg` : 'og.png');
 // Links between pages on the same subject
@@ -22,10 +22,11 @@ function ld(p) {
   if (p.path === '/') g.push({ '@type': 'WebSite', '@id': U + '/#site', name: 'SeptaSpark', alternateName: ['Septa Spark', 'SeptaSpark Technologies', 'septaspark.in'], url: U + '/', publisher: { '@id': U + '/#org' }, inLanguage: 'en-IN' });
   if (p.about) g.push({ '@type': 'AboutPage', url, name: p.title, about: { '@id': U + '/#org' } });
   if (p.crumb) { const t = [['/', 'Home'], ...(p.parent ? [p.parent] : []), [p.path, p.crumb]]; g.push({ '@type': 'BreadcrumbList', itemListElement: t.map(([u, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: U + u })) }); }
-  if (p.app) g.push({ '@type': 'SoftwareApplication', name: p.app[0], applicationCategory: p.app[1], operatingSystem: p.app[2], url: p.app[3], description: p.desc, publisher: { '@id': U + '/#org' } });
-  if (p.tool) g.push({ '@type': 'WebApplication', name: p.tool, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', url, offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR' }, publisher: { '@id': U + '/#org' } });
+  if (p.app) g.push({ '@type': 'SoftwareApplication', name: p.app[0], applicationCategory: p.app[1], operatingSystem: p.app[2], url: p.app[3], description: p.desc, inLanguage: 'en-IN', publisher: { '@id': U + '/#org' } });
+  if (p.tool) g.push({ '@type': 'WebApplication', name: p.tool, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', url, inLanguage: 'en-IN', offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR' }, publisher: { '@id': U + '/#org' } });
   if (p.service) g.push({ '@type': 'Service', serviceType: 'Web and mobile app development', provider: { '@id': U + '/#org' }, areaServed: [{ '@type': 'City', name: 'Chennai' }, { '@type': 'Country', name: 'India' }], url });
-  if (p.article) g.push({ '@type': 'Article', headline: p.h1, description: p.desc, datePublished: DATE, dateModified: DATE, author: { '@id': U + '/#org' }, publisher: { '@id': U + '/#org' }, image: U + '/assets/' + OG(p), mainEntityOfPage: url });
+  if (p.collection) g.push({ '@type': 'CollectionPage', name: p.title, description: p.desc, url, inLanguage: 'en-IN', mainEntity: { '@type': 'ItemList', itemListElement: p.collection.map(([cu, cn], i) => ({ '@type': 'ListItem', position: i + 1, name: cn, url: U + cu })) } });
+  if (p.article) g.push({ '@type': 'Article', headline: p.h1, description: p.desc, inLanguage: 'en-IN', datePublished: DATE, dateModified: DATE, author: { '@id': U + '/#org' }, publisher: { '@id': U + '/#org' }, image: U + '/assets/' + OG(p), mainEntityOfPage: url });
   if (p.qa) g.push({ '@type': 'FAQPage', mainEntity: p.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c');
 }
@@ -56,9 +57,14 @@ ${p.path === '/' ? '<meta name="msvalidate.01" content="0E09320971ABC3EE9777A07F
 <meta property="og:title" content="${attr(p.title)}">
 <meta property="og:description" content="${attr(p.desc)}">
 <meta property="og:image" content="${og}">
+<meta property="og:image:alt" content="${attr(p.title)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${attr(p.title)}">
+<meta name="twitter:description" content="${attr(p.desc)}">
+<meta name="twitter:image" content="${og}">
+<meta name="twitter:image:alt" content="${attr(p.title)}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
